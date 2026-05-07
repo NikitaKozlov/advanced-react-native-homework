@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
+import { MaterialIcons } from '@expo/vector-icons';
 import FAB from '../components/Fab';
 import Loader from '../components/Loader';
 import { AddLotteryNavigationProp } from '../types';
@@ -52,6 +53,10 @@ const Home = () => {
       >
         <Text style={styles.text}>Register</Text>
       </TouchableOpacity>
+      <View style={styles.title}>
+        <Text style={styles.titleText}>Lotteries</Text>
+        <MaterialIcons name="casino" size={36} color="black" />
+      </View>
       <LotteryList
         lotteries={lotteries.data}
         loading={lotteries.loading}
@@ -71,7 +76,16 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.secondary,
     alignItems: 'center',
-    paddingTop: 50,
+    paddingTop: 30,
+  },
+  title: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 16,
+  },
+  titleText: {
+    fontSize: 36,
+    marginRight: 16,
   },
   button: {
     position: 'absolute',
