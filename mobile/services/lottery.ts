@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 import { API_URL_IOS, API_URL_ANDROID } from '@env';
 import { Lottery } from '../types';
 
-const API_URL = Platform.OS === 'ios' ? API_URL_IOS : API_URL_ANDROID;
+const API_URL = 'http://localhost:3000';
 
 export async function createNewLottery({
   name,
