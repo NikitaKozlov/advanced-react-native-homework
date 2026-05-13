@@ -9,6 +9,7 @@ import Home from './screens/Home';
 import AddLottery from './screens/AddLottery';
 import RegisterModal from './screens/RegisterModal';
 import { RootStackParamList } from './types';
+import { LotteryDetails } from './screens/LotteryDetails';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -27,6 +28,11 @@ export default function App() {
               name="AddLottery"
               component={AddLottery}
               options={options}
+            />
+            <Stack.Screen
+              name="LotteryDetails"
+              component={LotteryDetails}
+              options= {options}
             />
           </Stack.Group>
           <Stack.Group screenOptions={{ presentation: 'modal' }}>
