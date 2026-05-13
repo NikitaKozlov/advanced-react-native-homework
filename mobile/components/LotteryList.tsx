@@ -14,6 +14,8 @@ import { Lottery, LotteryDetailsNavigationProp } from '../types';
 import { colors } from '../colors';
 import SearchInput from './SearchInput';
 import { useNavigation } from '@react-navigation/native';
+import { useLotteriesSortingContext } from '../hooks/useLotteriesSortingContext';
+import { LotteryListSortingOptions } from '../contexts/LotteriesSortingContext';
 
 type Props = {
   lotteries: Lottery[];
@@ -35,10 +37,18 @@ const LotteryList = ({
   const { width } = useWindowDimensions();
   const navigation = useNavigation<LotteryDetailsNavigationProp>();
   const scrollY = useRef(new Animated.Value(0)).current;
+  const { selectedSorting } = useLotteriesSortingContext();
 
   const filteredLotteries = useMemo(
-    () => lotteries?.filter((lottery) => lottery.name.includes(filter)),
-    [filter, lotteries],
+    () =>
+      lotteries
+        ?.filter((lottery) => lottery.name.includes(filter))
+        .sort((a, b) =>
+          selectedSorting === LotteryListSortingOptions.Ascending
+            ? Number(a.prize) - Number(b.prize)
+            : Number(b.prize) - Number(a.prize),
+        ),
+    [filter, lotteries, selectedSorting],
   );
 
   const headerOpacity = scrollY.interpolate({
@@ -81,7 +91,7 @@ const LotteryList = ({
           {item.status === 'running' && (
             <AntDesign name="sync" size={24} color="black" />
           )}
-          {item.status == 'finished' && (
+          {item.status === 'finished' && (
             <MaterialIcons name="done" size={24} color="black" />
           )}
         </View>
