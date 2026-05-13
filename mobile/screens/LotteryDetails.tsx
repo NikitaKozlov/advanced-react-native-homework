@@ -5,6 +5,8 @@ import { useLotteryDetails } from '../hooks/useLotteryDetails';
 import { Lottery, LotteryDetailsRouteProp } from '../types';
 import { useRoute } from '@react-navigation/native';
 import { colors } from '../colors';
+import { ErrorBoundary } from '../components/ErrorBoundary';
+import { LotteryDetailsError } from '../components/LotteryDetailsError';
 
 /* ----- DATA PROVIDER ----- */
 
@@ -20,6 +22,7 @@ const LotteryDetailsDataProvider = ({
   const { data, loading } = useLotteryDetails(lotteryId);
 
   if (loading) return <Loader />;
+  
   return data ? children(data) : null;
 };
 
@@ -54,16 +57,21 @@ const LotteryDetailsView = ({ lottery }: LotteryDetailsViewProps) => {
   );
 };
 
+const fallback = <LotteryDetailsError />;
+
 /* ----- SCREEN ----- */
+
 
 export const LotteryDetails = () => {
 
   const route = useRoute<LotteryDetailsRouteProp>();
 
   return (
-      <LotteryDetailsDataProvider lotteryId={route.params.id}>
-          {(lotteryDetails) => <LotteryDetailsView lottery={lotteryDetails} />}
-      </LotteryDetailsDataProvider>
+      <ErrorBoundary fallback={fallback}>
+        <LotteryDetailsDataProvider lotteryId={route.params.id}>
+            {(lotteryDetails) => <LotteryDetailsView lottery={lotteryDetails} />}
+        </LotteryDetailsDataProvider>
+      </ErrorBoundary>
   );
 };
 
