@@ -53,10 +53,6 @@ const Home = () => {
       >
         <Text style={styles.text}>Register</Text>
       </TouchableOpacity>
-      <View style={styles.title}>
-        <Text style={styles.titleText}>Lotteries</Text>
-        <MaterialIcons name="casino" size={36} color="black" />
-      </View>
       <LotteryList
         lotteries={lotteries.data}
         loading={lotteries.loading}
@@ -77,15 +73,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary,
     alignItems: 'center',
     paddingTop: 30,
-  },
-  title: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 16,
-  },
-  titleText: {
-    fontSize: 36,
-    marginRight: 16,
   },
   button: {
     position: 'absolute',
